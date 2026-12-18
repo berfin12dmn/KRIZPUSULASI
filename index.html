@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRİZPUSULA | Dijital İtibar Yönetimi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="brand">
+        <div class="brand-icon">K</div>
+        <div>
+            <h2>KRİZ<span>PUSULA</span></h2>
+            <small>Digital Reputation Monitor</small>
+        </div>
+    </div>
+    <div class="status">
+        <span class="status-dot"></span>
+        Sistem Aktif
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <p class="eyebrow">DİJİTAL İTİBAR YÖNETİMİ</p>
+        <h1>Markanızın dijital nabzını tutun.</h1>
+        <p>Sosyal medya yorumlarını analiz edin, olası iletişim krizlerini erkenden fark edin.</p>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <span>Toplam Analiz</span>
+            <h2 id="totalCount">0</h2>
+            <small>İncelenen yorum</small>
+        </div>
+        <div class="stat-card">
+            <span>Yüksek Risk</span>
+            <h2 id="highRiskCount">0</h2>
+            <small>Kritik yorumlar</small>
+        </div>
+        <div class="stat-card">
+            <span>Olumsuz Yorum</span>
+            <h2 id="negativeCount">0</h2>
+            <small>Negatif geri bildirimler</small>
+        </div>
+    </section>
+
+    <section class="analysis-card">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">YORUM DEĞERLENDİRME</p>
+                <h2>Kriz Analiz Merkezi</h2>
+            </div>
+            <span class="live-label">● ANALİZE HAZIR</span>
+        </div>
+
+        <label for="commentInput">Sosyal medya yorumunu girin</label>
+
+        <textarea id="commentInput"
+            placeholder="Analiz etmek istediğiniz müşteri yorumunu buraya yazın..."></textarea>
+
+        <button id="analyzeButton" onclick="analyzeComment()">
+            Yorumu Analiz Et →
+        </button>
+
+        <div id="result" class="result hidden">
+
+            <div id="crisisAlert" class="crisis-alert hidden">
+                <strong>⚠ KRİZ UYARISI</strong>
+                <p>Yüksek riskli bir yorum tespit edildi. İletişim ekibinin değerlendirmesi önerilir.</p>
+            </div>
+
+            <h2>Analiz Raporu</h2>
+
+            <div class="result-grid">
+                <div class="result-box">
+                    <small>Duygu Durumu</small>
+                    <h3 id="sentimentResult">-</h3>
+                </div>
+                <div class="result-box">
+                    <small>Kriz Seviyesi</small>
+                    <h3 id="riskResult">-</h3>
+                </div>
+                <div class="result-box">
+                    <small>Risk Puanı</small>
+                    <h3 id="scoreResult">-</h3>
+                </div>
+                <div class="result-box">
+                    <small>Şikâyet Kategorisi</small>
+                    <h3 id="categoryResult">-</h3>
+                </div>
+            </div>
+
+            <div class="risk-track">
+                <div id="riskBar"></div>
+            </div>
+
+            <div class="response-box">
+                <p class="eyebrow">İLETİŞİM YÖNETİMİ</p>
+                <h3>Önerilen Marka Yanıtı</h3>
+                <p id="responseResult"></p>
+                <button class="copy-button" onclick="copyResponse()">
+                    Yanıtı Kopyala
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-card">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">VERİ ANALİZİ</p>
+                <h2>Dijital İtibar İstatistikleri</h2>
+            </div>
+        </div>
+
+        <div class="chart-grid">
+
+            <div class="chart-box">
+                <h3>Duygu Dağılımı</h3>
+
+                <div class="chart-row">
+                    <span>Olumlu</span>
+                    <div class="chart-track">
+                        <div id="positiveBar" class="chart-fill positive-fill"></div>
+                    </div>
+                    <strong id="positivePercent">0%</strong>
+                </div>
+
+                <div class="chart-row">
+                    <span>Olumsuz</span>
+                    <div class="chart-track">
+                        <div id="negativeBar" class="chart-fill negative-fill"></div>
+                    </div>
+                    <strong id="negativePercent">0%</strong>
+                </div>
+
+                <div class="chart-row">
+                    <span>Nötr</span>
+                    <div class="chart-track">
+                        <div id="neutralBar" class="chart-fill neutral-fill"></div>
+                    </div>
+                    <strong id="neutralPercent">0%</strong>
+                </div>
+            </div>
+
+            <div class="chart-box">
+                <h3>Şikâyet Kategorileri</h3>
+                <div id="categoryStats">
+                    <p class="empty">Henüz kategori verisi bulunmuyor.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="history-card">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">TAKİP MERKEZİ</p>
+                <h2>Analiz Geçmişi</h2>
+            </div>
+            <button class="clear-button" onclick="clearHistory()">
+                Geçmişi Temizle
+            </button>
+        </div>
+
+        <div id="historyList">
+            <p class="empty">Henüz analiz edilmiş yorum bulunmuyor.</p>
+        </div>
+
+        <button class="report-button" onclick="downloadReport()">
+            ↓ PDF Raporu Oluştur
+        </button>
+    </section>
+
+</main>
+
+<footer>
+    <strong>KRİZPUSULA</strong>
+    <p>Sosyal Medya Kriz Erken Uyarı Sistemi</p>
+    <small>Akademik Prototip | 2026</small>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
